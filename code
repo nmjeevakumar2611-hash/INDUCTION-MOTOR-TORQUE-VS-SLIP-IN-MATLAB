@@ -1,0 +1,17 @@
+clc;
+clear;
+% Parameters
+V = 230; % Phase voltage (V)
+R2 = 0.3; % Rotor resistance (ohm)
+X2 = 2; % Rotor reactance (ohm)
+ws = 314; % Synchronous speed (rad/s)
+% Slip
+s = 0.001:0.001:1;
+% Torque equation
+T = (V^2 .* (R2./s)) ./ (ws .* ((R2./s).^2 + X2^2));
+% Plot
+plot(s, T, 'LineWidth', 2)
+grid on
+xlabel('Slip (s)')
+ylabel('Torque (N·m)')
+title('Induction Motor Torque vs Slip')
